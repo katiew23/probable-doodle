@@ -1,14 +1,31 @@
-stations:
-  - _id: "station1"
-    title: "Home Station"
-    latitude: 53.3498
-    longitude: -6.2603
+users:
+  - _id: "user1"
+    name: "Kate Williams"
+    email: "kate@example.com"
+    password: "hashedPassword123"
 
-reports:
-  - stationId: "station1"
-    code: 800
-    description: "Clear sky"
-    temperature: 20.5
-    windSpeed: 12.3
-    pressure: 1012
-    date: "2025-07-20T14:00:00Z"
+devices:
+  - _id: "dev1"
+    userId: "user1"
+    name: "Dog Camera"
+    model: "Raspberry Pi 4"
+    status: "online"
+
+photos:
+  - _id: "photo1"
+    userId: "user1"
+    url: "/uploads/dog_20250720_140000.jpg"
+    timestamp: "2025-07-20T14:00:00Z"
+
+activities:
+  - _id: "act1"
+    userId: "user1"
+    movement: 2            # 1 = calm, 2 = active, 3 = distressed
+    behaviour: 1           # behaviour classification
+    timestamp: "2025-07-20T14:00:00Z"
+
+  - _id: "act2"
+    userId: "user1"
+    movement: 1
+    behaviour: 1
+    timestamp: "2025-07-20T14:05:00Z"

@@ -1,0 +1,43 @@
+{{#each dogs}}
+<div class="box box-link-hover-shadow">
+
+  <div class="columns is-vcentered">
+
+    <div class="column is-narrow">
+      {{#if photo}}
+        <img src="{{photo}}" 
+             alt="{{name}}" 
+             style="height:70px; width:70px; border-radius: 50%; object-fit: cover;">
+      {{else}}
+        <img src="/images/dog-placeholder.png" 
+             alt="Dog" 
+             style="height:70px; width:70px; border-radius: 50%; object-fit: cover;">
+      {{/if}}
+    </div>
+
+    <div class="column">
+      <h2 class="title is-4">{{name}}</h2>
+      {{#if breed}}<p class="subtitle is-6">{{breed}}</p>{{/if}}
+    </div>
+
+    <div class="column is-narrow">
+      <a href="/dog/{{_id}}" class="button is-info">
+        {{> icons/open}}
+        <span class="ml-1">View Activity</span>
+      </a>
+    </div>
+
+    <div class="column is-narrow">
+      <a href="/dogs/delete/{{_id}}" class="button is-danger">
+        {{> icons/delete}}
+        <span class="ml-1">Delete</span>
+      </a>
+    </div>
+
+  </div>
+
+</div>
+{{/each}}
+
+
+

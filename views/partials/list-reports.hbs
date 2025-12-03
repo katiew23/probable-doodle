@@ -1,32 +1,41 @@
 <table class="table is-fullwidth">
   <thead>
     <tr>
-      <th>Code</th>
-      <th>Temperature (°C)</th>
-      <th>Wind Speed (km/h)</th>
-      <th>Pressure (hPa)</th>
+      <th>Time</th>
+      <th>Activity</th>
+      <th>Level</th>
+      <th>Photo</th>
       <th></th>
       <th></th>
     </tr>
   </thead>
+
   <tbody>
-    {{#each station.reports}}
+    {{#each dog.activities}}
     <tr>
-      <td>{{code}}</td>
-      <td>{{temperature}}</td>
-      <td>{{windSpeed}}</td>
-      <td>{{pressure}}</td>
+      <td>{{formatDateTime timestamp}}</td>
+
+      <td>{{description}}</td>
+
       <td>
-        <a href="/station/{{../station._id}}/deletereport/{{_id}}" class="button">
+        {{#ifEquals level 1}}Calm{{/ifEquals}}
+        {{#ifEquals level 2}}Active{{/ifEquals}}
+        {{#ifEquals level 3}}Distressed{{/ifEquals}}
+      </td>
+
+      <td>
+        {{#if photo}}
+          <img src="{{photo}}" style="height:50px; width:50px; object-fit: cover; border-radius: 4px;">
+        {{else}}
+          —
+        {{/if}}
+      </td>
+
+      <td>
+        <a href="/activity/delete/{{_id}}" class="button is-light">
           {{> icons/delete}}
         </a>
       </td>
+
       <td>
-        <a href="/station/{{../station._id}}/editreport/{{_id}}" class="button">
-          {{> icons/edit}}
-        </a>
-      </td>
-    </tr>
-    {{/each}}
-  </tbody>
-</table>
+        <a href="/activity/edit/{{_id}}" class="button is-l_

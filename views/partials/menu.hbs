@@ -7,16 +7,41 @@
       <span aria-hidden="true"></span>
     </a>
   </div>
+
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
-      <div class="navbar-item">
-        <div class="buttons">
-          <a id="dashboard" class="button" href="/dashboard">Dashboard</a>
-          <a id="about" class="button" href="/about">About</a>
-          <a id="profile" class="button" href="/profile">Edit Profile</a>
-          <a id="logout" class="button" href="/logout">Logout</a>
-        </div>
-      </div>
+
+      <a id="dashboard" 
+         class="navbar-item {{#ifEquals active 'dashboard'}}is-active{{/ifEquals}}" 
+         href="/dashboard">
+        Dashboard
+      </a>
+
+      <a id="dogs" 
+         class="navbar-item {{#ifEquals active 'dogs'}}is-active{{/ifEquals}}" 
+         href="/dogs">
+        Dogs
+      </a>
+
+      <a id="trends" 
+         class="navbar-item {{#ifEquals active 'trends'}}is-active{{/ifEquals}}" 
+         href="/trends">
+        Activity Trends
+      </a>
+
+      <a id="profile" 
+         class="navbar-item {{#ifEquals active 'profile'}}is-active{{/ifEquals}}" 
+         href="/profile">
+        Edit Profile
+      </a>
+
+      <a id="logout" 
+         class="navbar-item" 
+         href="/logout">
+        Logout
+      </a>
+
     </div>
   </div>
 </nav>
+

@@ -7,14 +7,20 @@
       <span aria-hidden="true"></span>
     </a>
   </div>
+
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
       <div class="navbar-item">
         <div class="buttons">
-          <a class="button is-light" id="login" href="/login">Log in</a>
-          <a class="button is-primary" id="signup" href="/signup">Sign up</a>
+          <a class="button is-light {{#ifEquals active 'login'}}is-link{{/ifEquals}}" id="login" href="/login">
+            Log in
+          </a>
+          <a class="button is-primary {{#ifEquals active 'signup'}}is-link{{/ifEquals}}" id="signup" href="/signup">
+            Sign up
+          </a>
         </div>
       </div>
     </div>
   </div>
 </nav>
+

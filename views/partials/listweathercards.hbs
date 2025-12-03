@@ -1,9 +1,38 @@
 {{> menu}}
+
 <section class="section">
-  <div class="title">
-    {{station.title}}
-  </div>
-  {{> edit-report }}
+  <h1 class="title">Edit Dog Profile</h1>
+
+  <form action="/dog/{{dog._id}}/update" method="POST" enctype="multipart/form-data" class="box">
+
+    <div class="field">
+      <label class="label">Dog's Name</label>
+      <div class="control">
+        <input class="input" type="text" name="name" value="{{dog.name}}" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Breed (Optional)</label>
+      <div class="control">
+        <input class="input" type="text" name="breed" value="{{dog.breed}}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Update Photo (Optional)</label>
+      <div class="control">
+        <input class="input" type="file" name="photo" accept="image/*">
+      </div>
+    </div>
+
+    <div class="field">
+      <button class="button is-link" type="submit">Save Changes</button>
+    </div>
+
+  </form>
 </section>
+
 {{> menu}}
+
 

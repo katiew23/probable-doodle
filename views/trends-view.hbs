@@ -1,58 +1,106 @@
-{{> menu}}
+{{> menu active="trends"}}
+
 <section class="section">
-  <h1 class="title">Temperature, Wind Speed & Pressure Trends for {{station.title}}</h1>
-  <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-    <div id="tempChart" style="flex: 1; min-width: 300px; max-width: 32%; height: 300px;"></div>
-    <div id="windChart" style="flex: 1; min-width: 300px; max-width: 32%; height: 300px;"></div>
-    <div id="pressureChart" style="flex: 1; min-width: 300px; max-width: 32%; height: 300px;"></div>
-  </div>  
-  <a href="/station/{{station._id}}" class="button is-link" style="margin-top: 1em;">Back to Station</a>
+  <h1 class="title has-text-centered">Dog Activity Trends</h1>
+  <p class="subtitle has-text-centered">Movement and behaviour patterns over time</p>
+
+  <div class="trend-grid">
+
+    <div class="trend-card" id="movementChart"></div>
+
+    <div class="trend-card" id="behaviourChart"></div>
+
+    <div class="trend-card photo-card">
+      <h2 class="subtitle has-text-centered">Recent Photos</h2>
+
+      {{#if recentPhotos.length}}
+        <div class="photo-grid">
+          {{#each recentPhotos}}
+            <img 
+              src="{{this}}" 
+              class="photo-item"
+            >
+          {{/each}}
+        </div>
+      {{else}}
+        <p class="has-text-centered">No recent photos available.</p>
+      {{/if}}
+    </div>
+
+  </div>
 </section>
+
 <style>
+  .trend-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2em;
+  }
+
+  .trend-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 32%;
+    height: 300px;
+  }
+
+  .photo-card {
+    padding: 1em;
+    overflow-y: auto;
+  }
+
+  .photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .photo-item {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
   @media (max-width: 768px) {
-    #tempChart, #windChart, #pressureChart {
-      min-width: auto !important; 
+    .trend-card {
       max-width: 100% !important;
-      height: 250px !important; 
+      height: 260px !important;
     }
   }
 </style>
+
 <script>
-  const labels = {{{dates}}};
-  const temps = {{{temperatures}}};
-  const winds = {{{winds}}};
-  const pressures = {{{pressures}}};
-  //temperature Chart
-  new frappe.Chart("#tempChart", {
-    title: "Temperature (°C)",
+  const labels = {{{json timestamps}}};
+  const movementLevels = {{{json movementHistory}}};
+  const behaviourValues = {{{json behaviourHistory}}};
+
+  new frappe.Chart("#movementChart", {
+    title: "Movement Level",
     data: {
       labels: labels,
-      datasets: [{ name: "Temperature", values: temps }]
+      datasets: [{ 
+        name: "Movement", 
+        values: movementLevels 
+      }]
     },
     type: "line",
     height: 300,
-    colors: ["blue"]
+    colors: ["#3273dc"]
   });
-  //wind Speed Chart
-  new frappe.Chart("#windChart", {
-    title: "Wind Speed (km/h)",
+
+  new frappe.Chart("#behaviourChart", {
+    title: "Behaviour State (1 = Calm, 2 = Active, 3 = Distressed)",
     data: {
       labels: labels,
-      datasets: [{ name: "Wind Speed", values: winds }]
+      datasets: [{ 
+        name: "Behaviour", 
+        values: behaviourValues 
+      }]
     },
     type: "line",
     height: 300,
-    colors: ["green"]
-  });
-  //pressure chart
-  new frappe.Chart("#pressureChart", {
-    title: "Pressure (hPa)",
-    data: {
-      labels: labels,
-      datasets: [{ name: "Pressure", values: pressures }]
-    },
-    type: "line",
-    height: 300,
-    colors: ["purple"]
+    colors: ["#b86bff"]
   });
 </script>

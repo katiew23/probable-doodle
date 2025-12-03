@@ -1,23 +1,40 @@
 {{> welcome-menu active="login"}}
+
 <section class="section">
-  <h1 class="title has-text-centered">Log in to WeatherTop</h1>
-  <form action="/authenticate" method="POST" class="box">
+  <h1 class="title has-text-centered">Log in to DogWatch</h1>
+
+  <form action="/authenticate" method="POST" class="box" style="max-width: 420px; margin: 2em auto;">
+    
     <div class="field">
       <label class="label">Email</label>
       <div class="control">
-        <input class="input" type="email" placeholder="Enter your email" name="email" required>
+        <input 
+          class="input" 
+          type="email" 
+          name="email" 
+          placeholder="Enter your email" 
+          required
+        >
       </div>
     </div>
+
     <div class="field">
       <label class="label">Password</label>
       <div class="control">
-        <input class="input" type="password" placeholder="Enter your password" name="password" required>
+        <input 
+          class="input" 
+          type="password" 
+          name="password" 
+          placeholder="Enter your password" 
+          required
+        >
       </div>
     </div>
-    <div class="field is-grouped is-justify-content-center">
-      <div class="control">
-        <button class="button is-link">Log in</button>
-      </div>
+
+    <div class="field is-grouped is-grouped-centered">
+      <button class="button is-link">Log In</button>
     </div>
+
   </form>
 </section>
+

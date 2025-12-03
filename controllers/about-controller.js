@@ -1,10 +1,9 @@
 export const aboutController = {
   index(request, response) {
     const viewData = {
-      title: "Weather",
+      title: "About DogWatch",
     };
-    console.log("about rendering");
+    console.log("DogWatch About page rendering");
     response.render("about-view", viewData);
   },
 };
-//controls about button when you click it and what u see

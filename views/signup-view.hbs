@@ -1,38 +1,72 @@
 {{> welcome-menu active="signup"}}
+
 <section class="section">
-  <h1 class="title has-text-centered">Sign up for WeatherTop</h1>
-  <form action="/register" method="POST" class="box">
+  <h1 class="title has-text-centered">Create Your DogWatch Account</h1>
+
+  <form action="/register" method="POST" class="box" style="max-width: 450px; margin: 2em auto;">
+
     <label class="label">Name</label>
     <div class="field is-horizontal">
       <div class="field-body">
+
         <div class="field">
           <div class="control">
-            <input class="input" type="text" placeholder="Enter first name" name="firstName" required>
+            <input 
+              class="input" 
+              type="text" 
+              name="firstName" 
+              placeholder="First name" 
+              required
+            >
           </div>
         </div>
+
         <div class="field">
           <div class="control">
-            <input class="input" type="text" placeholder="Enter last name" name="lastName" required>
+            <input 
+              class="input" 
+              type="text" 
+              name="lastName" 
+              placeholder="Last name" 
+              required
+            >
           </div>
         </div>
+
       </div>
     </div>
+
     <div class="field">
       <label class="label">Email</label>
       <div class="control">
-        <input class="input" type="email" placeholder="Enter email" name="email" required>
+        <input 
+          class="input" 
+          type="email" 
+          name="email" 
+          placeholder="Enter your email" 
+          required
+        >
       </div>
     </div>
+
     <div class="field">
       <label class="label">Password</label>
       <div class="control">
-        <input class="input" type="password" placeholder="Enter password" name="password" required>
+        <input 
+          class="input" 
+          type="password" 
+          name="password" 
+          placeholder="Choose a password" 
+          required
+        >
       </div>
     </div>
-    <div class="field is-grouped is-justify-content-center">
-      <div class="control">
-        <button class="button is-link">Create Account</button>
-      </div>
+
+    <div class="field is-grouped is-grouped-centered">
+      <button class="button is-link">Sign Up</button>
     </div>
+
   </form>
 </section>
+
+

@@ -1,22 +1,96 @@
 {{> menu}}
+
 <section class="section">
-  <h1 class="title">Station Coordinates Help</h1>
-  <p>Here are some common locations with their latitude and longitude to help you add a station:</p>
+  <h1 class="title">DogSense Help & Setup Guide</h1>
+
+  <p>
+    This page explains how DogSense works and how to use each feature in the dashboard.
+    The system combines the Raspberry Pi, camera module and Blynk to give you real-time monitoring of your dog.
+  </p>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">📸 Taking a Photo</h2>
+  <p>
+    Tap the <strong>Take Photo</strong> button on the dashboard.<br>
+    The Raspberry Pi camera will capture an image and send it straight to the app.
+  </p>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">🔍 Movement Detection</h2>
+  <p>
+    DogSense uses the Raspberry Pi camera to detect movement by comparing video frames.  
+    When movement spikes, the dashboard updates automatically.  
+    This helps you understand whether your dog is calm, active or distressed.
+  </p>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">📱 Dashboard Indicators</h2>
+  <p>The dashboard shows the latest activity from the Raspberry Pi:</p>
+
   <table class="table is-fullwidth is-striped">
     <thead>
       <tr>
-        <th>Location</th>
-        <th>Latitude</th>
-        <th>Longitude</th>
+        <th>Indicator</th>
+        <th>Meaning</th>
       </tr>
     </thead>
+
     <tbody>
-      <tr><td>Waterford, Ireland</td><td>52.2593</td><td>-7.1101</td></tr>
-      <tr><td>Dublin, Ireland</td><td>53.3498</td><td>-6.2603</td></tr>
-      <tr><td>London, UK</td><td>51.5074</td><td>-0.1278</td></tr>
-      <tr><td>New York, USA</td><td>40.7128</td><td>-74.0060</td></tr>
-      <tr><td>Los Angeles, USA</td><td>34.0522</td><td>-118.2437</td></tr>
+      <tr>
+        <td><strong>Movement</strong></td>
+        <td>Shows the current motion level detected by the Pi (e.g., low, medium, high).</td>
+      </tr>
+
+      <tr>
+        <td><strong>Behaviour</strong></td>
+        <td>
+          A simple interpretation of your dog's activity, such as:
+          <ul>
+            <li>Calm</li>
+            <li>Active</li>
+            <li>Distressed / Excited</li>
+          </ul>
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Latest Photo</strong></td>
+        <td>Displays the most recent image captured by the Raspberry Pi camera.</td>
+      </tr>
     </tbody>
   </table>
-  <p>Use these coordinates when adding a new station to ensure accurate live weather data.</p>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">📂 Activity History</h2>
+  <p>
+    The Activity History page shows:
+  </p>
+  <ul>
+    <li>All past movement readings</li>
+    <li>Behaviour states over time</li>
+    <li>Photos captured automatically or manually</li>
+    <li>Timestamps for each event</li>
+  </ul>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">📈 Activity Trends</h2>
+  <p>
+    The Trends page visualises your dog’s behaviour patterns using charts for:
+  </p>
+  <ul>
+    <li>Movement levels</li>
+    <li>Behaviour classifications</li>
+    <li>Recent photo snapshots</li>
+  </ul>
+
+  <h2 class="subtitle" style="margin-top: 1.5em;">⚙️ Raspberry Pi Setup</h2>
+  <p>
+    Your Raspberry Pi needs:
+  </p>
+  <ul>
+    <li>Python scripts for camera and motion detection</li>
+    <li>Connection to Blynk for remote commands and updates</li>
+    <li>A working Pi Camera Module</li>
+    <li>Wi-Fi so it can send data to the cloud</li>
+  </ul>
+
+  <p>
+    Once everything is connected, DogSense updates the dashboard in real time and lets you check on your dog anytime.
+  </p>
+
 </section>

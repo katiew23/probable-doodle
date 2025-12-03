@@ -1,57 +1,45 @@
-<form action="/station/{{station._id}}/addreport" method="POST">
-  <label class="label">Add Reading</label>
-  <div class="field is-horizontal">
-    <div class="field-body">
-      <div class="field">
-        <label class="label">Code</label>
-        <div class="control">
-          <div class="select is-fullwidth">
-            <select name="code" required>
-              <option value="">Select Weather Condition</option>
-              {{#each weatherCodes}}
-                <option value="{{code}}">{{code}} - {{description}}</option>
-              {{/each}}
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="field">
-        <label class="label">Temperature (°C)</label>
-        <div class="control">
-          <input class="input" type="number" name="temperature" placeholder="00.0" step="0.1" required>
-        </div>
-      </div>
-      <div class="field">
-        <label class="label">Wind Speed (km/h)</label>
-        <div class="control">
-          <input class="input" type="number" name="windSpeed" placeholder="00.0" step="0.1" required>
-        </div>
-      </div>
+<section class="section">
+  <h1 class="title">Add Activity Note</h1>
+  <p class="subtitle">Record something your dog did (optional photo included).</p>
+
+  <form action="/activity/add" method="POST" enctype="multipart/form-data" class="box">
+
     <div class="field">
-  <label class="label">Wind Direction</label>
-  <div class="control">
-    <div class="select is-fullwidth">
-      <select name="windDirection" required>
-        <option value="" disabled selected>Select Wind Direction</option>
-        <option value="N">North</option>
-        <option value="NE">North-East</option>
-        <option value="E">East</option>
-        <option value="SE">South-East</option>
-        <option value="S">South</option>
-        <option value="SW">South-West</option>
-        <option value="W">West</option>
-        <option value="NW">North-West</option>
-      </select>
+      <label class="label">Activity Description</label>
+      <div class="control">
+        <input class="input" 
+               type="text" 
+               name="description" 
+               placeholder="e.g., Barking at birds, playing, pacing, sleeping"
+               required />
+      </div>
     </div>
-  </div>
-</div>
-      <div class="field">
-        <label class="label">Pressure (hPa)</label>
-        <div class="control">
-          <input class="input" type="number" name="pressure" placeholder="000" step="0.1" required>
+
+    <div class="field">
+      <label class="label">Activity Level</label>
+      <div class="control">
+        <div class="select is-fullwidth">
+          <select name="level" required>
+            <option value="" disabled selected>Select Level</option>
+            <option value="1">Calm</option>
+            <option value="2">Active</option>
+            <option value="3">Excited / Distressed</option>
+          </select>
         </div>
       </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Upload Photo (Optional)</label>
+      <div class="control">
+        <input class="input" type="file" name="photo" accept="image/*">
       </div>
-  </div>
-  <button type="submit" class="button is-link">Add Report</button>
-</form>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered" style="margin-top: 1.5em;">
+      <button type="submit" class="button is-link">Save Activity</button>
+    </div>
+
+  </form>
+</section>
+

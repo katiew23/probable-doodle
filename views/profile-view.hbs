@@ -1,30 +1,57 @@
 <section class="section">
   <div class="container" style="max-width: 600px; margin: auto;">
-    <h1 class="title">{{title}}</h1>
-    <a href="/dashboard" class="button is-primary" style="margin-bottom: 1em;">
+
+    <h1 class="title has-text-centered">{{title}}</h1>
+
+    <a href="/dashboard" class="button is-light" style="margin-bottom: 1.5em;">
       ← Back to Dashboard
     </a>
-    <form action="/profile/update" method="POST">
+
+    <form action="/profile/update" method="POST" class="box">
+
       <div class="field">
         <label class="label">Name</label>
         <div class="control">
-          <input class="input" type="text" name="name" value="{{user.name}}" required />
+          <input 
+            class="input" 
+            type="text" 
+            name="name" 
+            value="{{user.name}}" 
+            required 
+          />
         </div>
       </div>
+
       <div class="field">
         <label class="label">Email</label>
         <div class="control">
-          <input class="input" type="email" name="email" value="{{user.email}}" required />
+          <input 
+            class="input" 
+            type="email" 
+            name="email" 
+            value="{{user.email}}" 
+            required 
+          />
         </div>
       </div>
-      <div class="field is-grouped">
-        <div class="control">
-          <button class="button is-info" type="submit">Save Changes</button>
-        </div>
+
+      <div class="field is-grouped is-grouped-centered">
+        <button class="button is-info" type="submit">Save Changes</button>
       </div>
+
     </form>
-    <form action="/profile/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?');" style="margin-top: 1em;">
-      <button class="button is-danger" type="submit">Delete Account</button>
+
+    <form 
+      action="/profile/delete" 
+      method="POST" 
+      onsubmit="return confirm('Are you sure you want to delete your account?');"
+      style="margin-top: 1em;"
+    >
+      <button class="button is-danger is-fullwidth" type="submit">
+        Delete Account
+      </button>
     </form>
+
   </div>
 </section>
+

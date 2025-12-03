@@ -1,127 +1,76 @@
-import { stationStore } from "../models/station-store.js";
-import { reportStore } from "../models/report-store.js";
 import { accountsController } from "./accounts-controller.js";
+import { deviceStore } from "../models/device-store.js";
+import { activityStore } from "../models/activity-store.js";
+import { photoStore } from "../models/photo-store.js";   // NEW
 import axios from "axios";
 
-const apiKey = "af52a9802a4c633460b714fc47b6fb91";
-
 export const dashboardController = {
+
+  // --------------------------
+  // DASHBOARD VIEW
+  // --------------------------
   async index(request, response) {
-    const loggedInUser = await accountsController.getLoggedInUser(request);
-    console.log("Logged in user:", loggedInUser);
+    const user = await accountsController.getLoggedInUser(request);
+    if (!user) return response.redirect("/login");
 
-    let stations = await stationStore.getStationsByUserId(loggedInUser._id);
-    stations.sort((a, b) => a.title.toLowerCase().localeCompare(b.title.toLowerCase()));
+    console.log("Loading DogWatch dashboard for:", user.email);
 
-    const stationsWithLatestReport = await Promise.all(stations.map(async (station) => {
-      const reports = await reportStore.getReportsByStationId(station._id);
-      const latestReport = reports.length ? reports[reports.length - 1] : null;
-      return {
-        ...station,
-        latestReport,
-      };
-    }));
+    const device = await deviceStore.getDeviceByUserId(user._id);
+    const latestActivity = await activityStore.getLatestActivity(user._id);
+    const latestPhoto = await photoStore.getLatestPhoto(user._id);
 
     const viewData = {
-      title: "WeatherTop Dashboard",
-      stations: stationsWithLatestReport,
-      user: loggedInUser,
+      title: "DogWatch Dashboard",
+      user,
+      movementState: latestActivity?.movement || "No data",
+      behaviour: latestActivity?.behaviour || "No data",
+      latestPhotoUrl: latestPhoto?.url || null,        // NEW
     };
 
-    console.log("Dashboard rendering");
     response.render("dashboard-view", viewData);
   },
 
-  async addStation(request, response) {
-    const loggedInUser = await accountsController.getLoggedInUser(request);
-    const newStation = {
-      title: request.body.title,
-      location: request.body.location,
-      longitude: Number(request.body.longitude),
-      latitude: Number(request.body.latitude),
-      userid: loggedInUser._id,
-    };
-    console.log(`Adding station: ${newStation.title}`);
-    await stationStore.addStation(newStation);
-    response.redirect("/dashboard");
+  // --------------------------
+  // PI → CLOUD: Add activity
+  // --------------------------
+  async updateActivity(request, response) {
+    try {
+      const { userId, movement, behaviour } = request.body;
+
+      await activityStore.addActivity(userId, {
+        movement,
+        behaviour,
+        timestamp: new Date().toISOString(),
+      });
+
+      console.log("Activity updated:", movement, behaviour);
+      response.status(200).json({ status: "ok" });
+
+    } catch (error) {
+      console.error("Error updating activity:", error);
+      response.status(500).json({ error: "failed" });
+    }
   },
 
-  async deleteStation(request, response) {
-    const stationId = request.params.id;
-    console.log(`Deleting station: ${stationId}`);
-    await stationStore.deleteStationById(stationId);
-    response.redirect("/dashboard");
-  },
+  // --------------------------
+  // PI → CLOUD: Add photo
+  // --------------------------
+  async receivePhoto(request, response) {
+    try {
+      const { userId, url } = request.body;
 
- async addReport(request, response) {
-  try {
-    const stationId = request.body.stationId;
-    if (!stationId) {
-      return response.status(400).send("Station ID is required");
-    }
-
-    const station = await stationStore.getStationById(stationId);
-    if (!station) {
-      return response.status(404).send("Station not found");
-    }
-
-    const { latitude, longitude } = station;
-    if (typeof latitude !== 'number' || typeof longitude !== 'number') {
-      return response.status(400).send("Station latitude and longitude must be valid numbers");
-    }
-
-    //using axios to get the weather
-    const currentWeatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=metric&appid=${apiKey}`;
-    const currentResult = await axios.get(currentWeatherUrl);
-
-    if (currentResult.status !== 200) {
-      return response.status(500).send("Failed to fetch current weather data");
-    }
-
-    const currentWeather = currentResult.data;
-    const report = {
-      code: currentWeather.weather[0].id,
-      description: currentWeather.weather[0].description,
-      iconCode: currentWeather.weather[0].icon,
-      temperature: currentWeather.main.temp,
-      windSpeed: currentWeather.wind.speed,
-      windDirection: currentWeather.wind.deg,
-      pressure: currentWeather.main.pressure,
-      date: new Date().toISOString(),
-    };
-
-    await reportStore.addReport(stationId, report);
-    console.log(`Added new report for station: ${station.title}`);
-
-    //fetch forecast trends (for charts)
-    const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}&units=metric&appid=${apiKey}`;
-    const forecastResult = await axios.get(forecastUrl);
-
-    let tempTrend = [];
-    let trendLabels = [];
-
-    if (forecastResult.status === 200) {
-      const forecasts = forecastResult.data.list;
-      //loops through 10 forecasts thank you programming for this logic
-      for (let i = 0; i < 10 && i < forecasts.length; i++) {
-        tempTrend.push(forecasts[i].main.temp);
-        trendLabels.push(forecasts[i].dt_txt);
+      if (!userId || !url) {
+        return response.status(400).json({ error: "Missing userId or url" });
       }
+
+      await photoStore.savePhoto(userId, url);
+
+      console.log("New photo saved:", url);
+      response.status(200).json({ status: "ok" });
+
+    } catch (error) {
+      console.error("Error saving photo:", error);
+      response.status(500).json({ error: "failed" });
     }
-
-    const viewData = {
-      title: "Weather Report",
-      station,
-      report,
-      tempTrend,
-      trendLabels,
-    };
-
-    response.render("dashboard-view", viewData);
-
-  } catch (error) {
-    console.error("Error adding report:", error);
-    response.status(500).send("Internal server error");
-  }
-}
+  },
 };

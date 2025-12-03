@@ -2,24 +2,33 @@
 
 <section class="section">
   <div class="container has-text-centered">
-    <h3 class="title has-text-white">Weather Reporting Made Easy - Release 4</h3>
+    <h3 class="title has-text-white">DogWatch – Dog Monitoring System</h3>
+
     <div class="content has-text-light" style="max-width: 700px; margin: auto;">
       <p>
-        Welcome to Weather Reporting Made Easy Release 4! This release focuses on giving users a better experience by:
+        DogWatch is an IoT project designed to help dog owners keep an eye on their dog when they’re not at home. 
+        This release focuses on a smooth, simple user experience while showing the full IoT pipeline.
       </p>
+
       <ul style="text-align: left; display: inline-block;">
-        <li>Adding detailed time and date stamps to every weather report so you know exactly when each reading was taken</li>
-        <li>Enabling members to view, edit and delete their personal details with full profile management</li>
-        <li>Letting members create, list and delete multiple weather stations, with automatic cleanup of all related reports</li>
-        <li>Providing full CRUD on reports—add, edit or delete individual readings, each stamped with an ISO date‑time</li>
-        <li>Fetching live weather via Axios (with winddegree converted to N/NE/E etc.) and autogenerating reports with one click</li>
-        <li>Showing trend charts (temperature, wind speed, pressure) over time for both dashboard and station pages</li>
-        <li>Displaying stations as interactive map pins so you can see exactly where each lives</li>
-        <li>Implementing robust errorhandling and validation on all routes and external API calls</li>
-        <li>Persisting all data consistently in JSON via LowDB with a shared `initStore` helper</li>
-        <li>Autologging in new users immediately upon signup</li>
+        <li>Real-time activity updates from a Raspberry Pi camera (movement detection + optional live stream)</li>
+        <li>Remote photo capture through the Blynk app so users can instantly check on their dog</li>
+        <li>A dashboard that lists all dogs added by the user, each with its own activity log and profile</li>
+        <li>Full CRUD on dog profiles — add, edit or delete dogs, including uploading a profile photo</li>
+        <li>Activity history page showing timestamps, behaviour levels and snapshots from the camera</li>
+        <li>Activity trends with simple charts showing movement patterns and behaviour over time</li>
+        <li>Manual activity notes (e.g. “Barking”, “Pacing”) to supplement Pi-generated data</li>
+        <li>Clean profile management where users can update or delete their account details</li>
+        <li>Consistent data storage and validation across all user actions</li>
+        <li>Simple, modern UI that removes all weather-specific features from earlier releases</li>
       </ul>
+
+      <p>
+        DogWatch keeps the project realistic and showcases real IoT features: sensing, processing, networking, cloud dashboards and user interaction — all in one clean app.
+      </p>
+
     </div>
   </div>
 </section>
+
 
